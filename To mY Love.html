@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine Ji ❤️</title>
+
+<style>
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #fce4ec;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    text-align: center;
+    margin: 0;
+}
+
+h1 { color: #d81b60; font-size: 2.5rem; z-index: 10; }
+
+.buttons { margin-top: 20px; z-index: 10; }
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 0 10px;
+    z-index: 10;
+}
+
+#yesBtn { background-color: #ff4081; color: white; }
+
+/* Positioned absolute to allow infinite movement */
+#noBtn { 
+    background-color: #9e9e9e; 
+    color: white; 
+    position: absolute; 
+    transition: all 0.1s ease; /* Fast, smooth movement */
+}
+
+.success-msg { display: none; z-index: 10; }
+
+.couple-img {
+    width: 280px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    border: 5px solid white;
+}
+
+.love-text {
+    margin-top: 15px;
+    font-size: 1.4rem;
+    color: #c2185b;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.heart {
+    position: absolute;
+    color: #ff4081;
+    font-size: 20px;
+    user-select: none;
+    animation: move 3s linear infinite;
+}
+
+@keyframes move {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="question">
+    <h1>Will you be my Valentine? ❤️</h1>
+    <div class="buttons">
+        <button id="yesBtn">YES</button>
+        <button id="noBtn">NO</button>
+    </div>
+</div>
+
+<div id="celebration" class="success-msg">
+    <h1>YAY!!! Best decision ever 🥰</h1>
+
+    <img class="couple-img" src="Snapchat-2002639286.jpg" alt="Our Photo">
+
+    <p class="love-text">
+        My Love Mere Bachhon Ki माँ I love You My Heart💕<br>
+        Meri tishngi I Love you
+    </p>
+</div>
+
+<audio id="loveSong">
+    <source src="Udariyan Status 🥰 Udariya Song _Satinder_sartaj(720P_HD).mp4" type="audio/mp4">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const questionDiv = document.getElementById("question");
+const celebrationDiv = document.getElementById("celebration");
+const song = document.getElementById("loveSong");
+
+// Function to move the button to a random spot
+function moveButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+    
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+    
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+}
+
+// Triggers whenever the mouse or finger gets near the "No" button
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault(); // Prevents clicking on mobile
+    moveButton();
+});
+
+// For an "infinite" feel, if they somehow click it, it just moves again
+noBtn.addEventListener("click", moveButton);
+
+yesBtn.addEventListener("click", () => {
+    questionDiv.style.display = "none";
+    celebrationDiv.style.display = "block";
+    song.play().catch(e => console.log("Audio play failed:", e));
+    setInterval(createHeart, 300);
+});
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 5000);
+}
+</script>
+
+</body>
+</html>
